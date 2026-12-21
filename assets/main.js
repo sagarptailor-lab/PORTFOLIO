@@ -14,6 +14,7 @@
   const EK = "media/ek/ek-";
   const RC = "media/rc/rc-";
   const WT = "media/wt/wt-";
+  const CFD = "media/cfd/";
 
   const ekMedia = [
     img(EK + "02", "Emirates B777 on the apron at dusk", 1.778),
@@ -77,6 +78,18 @@
       img(WT + "08", "AF1100 test section", 1.333),
       img(WT + "06", "Looking down the empty tunnel", 0.768),
       img(WT + "07", "Honeycomb installed in the tunnel", 0.833),
+    ],
+    "cfd-setup": [
+      { ...img(CFD + "mesh", "Mesh around the E387, refined close to the airfoil surface", 2.869), fit: true },
+    ],
+    "cfd-results": [
+      { ...img(CFD + "cl", "Lift coefficient vs angle of attack", 1.647), fit: true },
+      { ...img(CFD + "cp", "Pressure coefficient over the upper and lower surfaces at 6°", 2.131), fit: true },
+      { ...img(CFD + "polar", "Drag polar and Cl/Cd: best efficiency of 49.84 at 6°", 2.370), fit: true },
+    ],
+    "cfd-flow": [
+      { ...img(CFD + "vel", "Velocity contours at 0, 6, 10, 11, 12 and 14°", 1.335), fit: true },
+      { ...img(CFD + "pres", "Pressure contours at 0, 6, 10, 11, 12 and 14°", 1.434), fit: true },
     ],
     "dans": [
       img("media/dans/dans-02", "With the runner-up medal", 0.913),

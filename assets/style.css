@@ -379,6 +379,10 @@ dialog::backdrop{background:rgba(10,12,8,.7);backdrop-filter:blur(6px)}
 .tile.fit img{object-fit:contain;padding:6px}
 .dlg-gallery[data-gallery="wt-design"] .tile.fit{grid-column:span 2;aspect-ratio:2/1}
 @media (max-width:560px){.dlg-gallery[data-gallery="wt-design"] .tile.fit{grid-column:auto;aspect-ratio:2/1}}
+.dlg-gallery[data-gallery^="cfd"]{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start;margin-bottom:12px}
+.dlg-gallery[data-gallery^="cfd"] .tile{aspect-ratio:var(--ar)}
+.dlg-gallery[data-gallery="cfd-setup"]{grid-template-columns:1fr;max-width:720px}
+.dlg-gallery[data-gallery="cfd-results"] .tile:last-child{grid-column:1/-1}
 .stats.results{margin-bottom:14px}
 .dlg-content ul + .dlg-gallery{margin-top:18px}
 

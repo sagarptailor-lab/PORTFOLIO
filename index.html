@@ -238,16 +238,8 @@
       </article>
 
       <article class="project reveal" tabindex="0">
-        <div class="project-cover cover-svg">
-          <svg viewBox="0 0 320 200" role="img" aria-label="E387 airfoil with streamlines">
-            <g fill="none" stroke="#6b7a55" stroke-width="1.2" opacity=".6">
-              <path d="M0 62 C90 62 120 48 180 50 S270 64 320 66"/><path d="M0 80 C90 80 110 66 170 68 S270 82 320 84"/>
-              <path d="M0 134 C100 134 140 138 200 132 S280 120 320 122"/><path d="M0 152 C100 152 150 156 210 150 S290 140 320 142"/>
-            </g>
-            <path d="M40 112 C52 88 110 82 160 86 C210 90 260 104 284 116 C250 118 200 120 150 120 C100 120 56 122 40 112 Z" fill="#1b1f17"/>
-            <path d="M70 100 C100 94 140 94 170 97" fill="none" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="40" y="186" font-size="12" fill="#4b5244" font-family="Inter Tight, sans-serif">E387 · Re = 200,000 / 300,000</text>
-          </svg>
+        <div class="project-cover">
+          <img src="media/cfd/vel-sm.jpg" alt="ANSYS Fluent velocity contours around the E387 airfoil at six angles of attack" loading="lazy">
         </div>
         <div class="project-meta">
           <h3>Turbulence model accuracy on a low-Reynolds-number E387 airfoil</h3>
@@ -535,6 +527,11 @@
     <li>Analysed pressure, skin-friction and velocity contours to investigate transition, separation and stall behaviour.</li>
     <li>Identified limitations of steady RANS modelling at higher angles of attack, where solutions became oscillatory and separation-dominated.</li>
   </ul>
+  <div class="dlg-gallery" data-gallery="cfd-setup"></div>
+  <h3>Results (k–ω SST, Re = 200,000)</h3>
+  <p class="dlg-note">Lift rose almost linearly up to 8°. The best lift-to-drag ratio, 49.84, came at 6°. Past 11° the solution became oscillatory.</p>
+  <div class="dlg-gallery" data-gallery="cfd-results"></div>
+  <div class="dlg-gallery" data-gallery="cfd-flow"></div>
   <h3>Outcome</h3>
   <ul>
     <li>Transition SST generally agreed better with experimental data in the stable pre-stall region.</li>
