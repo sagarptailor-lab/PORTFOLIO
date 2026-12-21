@@ -104,7 +104,7 @@
   const showcaseMedia = [
     { ...vid(RC + "video-18", "Fixed-wing RC aircraft · ground test", 1.773), project: "p-rc" },
     { ...img(EK + "03", "Emirates Engineering · A380 cabin", 0.75), project: "p-ek" },
-    { ...img(WT + "07", "Wind tunnel · honeycomb installed", 0.833), project: "p-tunnel" },
+    { ...img(WT + "10", "Wind tunnel · presenting my poster", 0.689), project: "p-tunnel", pos: "50% 88%" },
     { ...img("media/dans/dans-02", "DANS hackathon · 2nd place", 0.913), project: "p-dans" },
     { ...img(EK + "02", "Emirates Engineering · B777 on the apron", 1.778), project: "p-ek" },
   ];
@@ -133,6 +133,7 @@
     } else {
       const im = document.createElement("img");
       im.src = item.thumb; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      if (item.pos) im.style.objectPosition = item.pos;
       btn.append(im);
     }
     if (caption) {
