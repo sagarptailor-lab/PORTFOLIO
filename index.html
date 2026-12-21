@@ -1,1150 +1,560 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sagar Tailor | Aviation & Aerospace Portfolio</title>
-  <meta name="description" content="Aviation/Aerospace portfolio — projects, skills, certifications, and contact." />
-
-  <style>
-    :root{
-      --bg0:#070A12;
-      --bg1:#0B1020;
-      --card:#0F1733cc;
-      --text:#EAF0FF;
-      --muted:#A9B4D0;
-      --line:#1E2A55;
-      --accent:#7C3AED;   /* violet */
-      --accent2:#22D3EE;  /* cyan */
-      --accent3:#F97316;  /* orange */
-      --good:#34D399;
-      --shadow: 0 18px 50px rgba(0,0,0,.45);
-      --radius: 18px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      background:
-        radial-gradient(1100px 700px at 18% 10%, rgba(124,58,237,.35), transparent 55%),
-        radial-gradient(900px 600px at 80% 22%, rgba(34,211,238,.25), transparent 55%),
-        radial-gradient(900px 650px at 60% 90%, rgba(249,115,22,.18), transparent 55%),
-        linear-gradient(180deg, var(--bg0), var(--bg1));
-      overflow-x:hidden;
-    }
-
-    a{color:inherit; text-decoration:none}
-    a:hover{opacity:.9}
-
-    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 80px}
-
-    /* Top nav */
-    .nav{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter: blur(10px);
-      background: linear-gradient(180deg, rgba(7,10,18,.86), rgba(7,10,18,.35));
-      border-bottom:1px solid rgba(30,42,85,.65);
-    }
-    .nav-inner{
-      max-width:1100px; margin:0 auto; padding:14px 18px;
-      display:flex; align-items:center; justify-content:space-between; gap:16px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:.2px;
-    }
-    .logo{
-      width:34px; height:34px; border-radius:10px;
-      background: conic-gradient(from 210deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
-      box-shadow: 0 12px 30px rgba(124,58,237,.25);
-    }
-    .links{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
-    .links a{
-      font-size:14px; color:var(--muted);
-      padding:8px 10px; border-radius:12px;
-      border:1px solid transparent;
-    }
-    .links a:hover{
-      color:var(--text);
-      border-color:rgba(30,42,85,.75);
-      background: rgba(15,23,51,.35);
-    }
-
-    /* Hero */
-    .hero{
-      padding:46px 0 22px;
-      display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(280px, .65fr); gap:22px;
-      align-items:stretch;
-    }
-    @media (max-width: 900px){
-      .hero{grid-template-columns:1fr}
-    }
-
-    .card{
-      background: linear-gradient(180deg, rgba(15,23,51,.72), rgba(15,23,51,.45));
-      border:1px solid rgba(30,42,85,.85);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-left{padding:26px}
-    .hero-focus{
-      padding:26px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      gap:14px;
-    }
-    .hero-focus-label{
-      margin:0;
-      color:var(--accent2);
-      font-size:12px;
-      font-weight:750;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-    }
-    .hero-focus h2{margin:0; font-size:24px; line-height:1.2}
-    .hero-focus .tags{margin-top:0}
-    @media (min-width:901px){
-      .hero .sub{max-width:none}
-    }
-    .kicker{
-      display:inline-flex; gap:8px; align-items:center;
-      font-size:13px; color:var(--muted);
-      padding:7px 10px; border-radius:999px;
-      border:1px solid rgba(30,42,85,.8);
-      background: rgba(11,16,32,.45);
-    }
-    .dot{
-      width:8px; height:8px; border-radius:999px;
-      background: var(--good);
-      box-shadow: 0 0 0 5px rgba(52,211,153,.14);
-    }
-    h1{
-      margin:14px 0 10px;
-      font-size:46px; line-height:1.05;
-      letter-spacing:-.8px;
-    }
-    .sub{
-      margin:0 0 18px;
-      color:var(--muted);
-      font-size:16px; line-height:1.6;
-      max-width:62ch;
-    }
-    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding:10px 14px;
-      border-radius:14px;
-      border:1px solid rgba(30,42,85,.85);
-      background: rgba(11,16,32,.55);
-      color:var(--text);
-      font-weight:650;
-      font-size:14px;
-      transition: transform .12s ease, background .12s ease;
-    }
-    .btn:hover{transform: translateY(-1px)}
-    .btn.primary{
-      border-color: transparent;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      color:#071024;
-    }
-    .btn.primary:hover{filter:saturate(1.05) brightness(1.02)}
-    .btn small{font-weight:700; opacity:.95}
-
-    .stat{
-      padding:16px;
-      display:grid; gap:6px;
-      background: rgba(11,16,32,.45);
-      border:1px solid rgba(30,42,85,.75);
-      border-radius: 16px;
-    }
-    .stat b{font-size:20px}
-    .stat span{color:var(--muted); font-size:13px; line-height:1.4}
-
-    /* Sections */
-    section{margin-top:28px}
-    .section-head{
-      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
-      margin-bottom:12px;
-    }
-    .section-head h2{
-      margin:0;
-      font-size:22px;
-      letter-spacing:-.2px;
-    }
-    .section-head p{margin:0; color:var(--muted); font-size:14px}
-
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap:14px;
-    }
-    .col-6{grid-column: span 6}
-    .col-4{grid-column: span 4}
-    .col-8{grid-column: span 8}
-    .col-12{grid-column: span 12}
-    .project-grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:18px;
-    }
-    .project-grid .proj {
-      height:100%;
-      border-top: 1px solid rgba(124, 149, 214, 0.28);
-      border-bottom: 1px solid rgba(124, 149, 214, 0.28);
-      box-shadow: 0 8px 24px rgba(10, 15, 28, 0.18);
-      padding-top: 20px;
-      padding-bottom: 20px;
-    }
-    .project-grid .proj:first-child{border-top:none}
-    @media (max-width: 900px){
-      .col-6,.col-4,.col-8{grid-column: span 12}
-      .project-grid{grid-template-columns:1fr}
-    }
-
-    .tile{padding:18px}
-    .tile h3{margin:0 0 6px; font-size:16px}
-    .tile p{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
-
-    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
-    .tag{
-      font-size:12px; color:var(--text);
-      padding:6px 9px; border-radius:999px;
-      border:1px solid rgba(30,42,85,.85);
-      background: rgba(7,10,18,.35);
-    }
-    .tag.accent{border-color: rgba(34,211,238,.6)}
-    .tag.violet{border-color: rgba(124,58,237,.6)}
-    .tag.orange{border-color: rgba(249,115,22,.55)}
-
-    /* Project cards */
-    .proj{
-      padding:18px;
-      position:relative;
-      overflow:hidden;
-    }
-    .proj:before{
-      content:"";
-      position:absolute; inset:-1px;
-      background:
-        radial-gradient(420px 250px at 10% 15%, rgba(34,211,238,.22), transparent 60%),
-        radial-gradient(420px 250px at 85% 20%, rgba(124,58,237,.20), transparent 60%),
-        radial-gradient(420px 250px at 60% 100%, rgba(249,115,22,.14), transparent 60%);
-      pointer-events:none;
-    }
-    .proj > *{position:relative}
-    .proj-top{
-      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
-    }
-    .pill{
-      font-size:12px;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid rgba(30,42,85,.85);
-      background: rgba(11,16,32,.55);
-      color:var(--muted);
-      white-space:nowrap;
-    }
-    .proj ul{
-      margin:12px 0 0;
-      padding-left:18px;
-      color:var(--muted);
-      line-height:1.55;
-      font-size:14px;
-    }
-    .proj > ul > li{margin-top:12px}
-    .proj > ul > li:first-child{margin-top:0}
-    .proj > ul > li > ul{margin:6px 0 0; padding-left:20px}
-    .proj > ul > li > ul > li{margin-top:4px}
-    .proj li p{margin:0}
-    .proj .links{
-      justify-content:flex-start;
-      gap:10px;
-      margin-top:12px;
-    }
-
-    /* Work Experience / media gallery */
-    .experience-card{padding:18px}
-    .experience-card h3{margin:0 0 8px; font-size:18px}
-    .experience-meta{color:var(--muted); font-size:14px; margin-bottom:12px}
-    .experience-card ul{
-      margin:0 0 18px; padding-left:18px;
-      color:var(--muted); line-height:1.6; font-size:14px;
-    }
-    .media-shell{
-      position:relative; overflow:hidden; border-radius:16px;
-      border:1px solid rgba(30,42,85,.85); background:rgba(11,16,32,.45);
-      padding:12px 0;
-    }
-    .media-track{
-      display:flex; gap:14px; width:max-content; align-items:center;
-      animation: scrollMedia 32s linear infinite;
-      will-change: transform;
-    }
-    @keyframes scrollMedia {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .media-card{
-      flex:0 0 auto; width:260px; height:310px; border-radius:16px; overflow:hidden;
-      background: rgba(15,23,51,.78); border:1px solid rgba(30,42,85,.85);
-      box-shadow: 0 12px 26px rgba(0,0,0,.2);
-    }
-    .media-card img, .media-card video{
-      width:100%; height:100%; object-fit:cover; display:block;
-      background:#091120;
-    }
-    .media-shell:hover .media-track{animation-play-state: paused;}
-
-    .video-intro{
-      position:relative;
-      height:calc(100vh - 63px);
-      height:calc(100svh - 63px);
-      min-height:calc(100vh - 63px);
-      min-height:calc(100svh - 63px);
-      margin:0;
-      overflow:hidden;
-      isolation:isolate;
-      background:#070A12;
-    }
-    .video-intro-image,
-    .video-intro-shade{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-    }
-    .video-intro-image{
-      object-fit:cover;
-      object-position:center;
-      pointer-events:none;
-    }
-    @media (min-width:901px){
-      .video-intro-image{
-        inset:0 0 0 auto;
-        width:auto;
-        max-width:68%;
-        height:100%;
-        object-fit:contain;
-        object-position:right center;
-      }
-    }
-    .video-intro-shade{
-      background:
-        linear-gradient(90deg, rgba(7,10,18,.82), rgba(7,10,18,.25) 75%),
-        linear-gradient(0deg, rgba(7,10,18,.72), transparent 70%);
-    }
-    .video-intro-content{
-      position:relative;
-      z-index:1;
-      display:flex;
-      min-height:inherit;
-      max-width:1100px;
-      margin:0 auto;
-      padding:clamp(36px, 8vw, 100px) 28px clamp(48px, 8vh, 72px);
-      flex-direction:column;
-      align-items:flex-start;
-      justify-content:flex-end;
-    }
-    .video-intro-label{
-      margin:0 0 14px;
-      color:#A9B4D0;
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-    }
-    .video-intro h1{
-      max-width:720px;
-      margin:0;
-      font-size:clamp(48px, 8vw, 88px);
-      line-height:.98;
-      letter-spacing:-.055em;
-      text-wrap:balance;
-    }
-    .video-intro-copy{
-      max-width:550px;
-      margin:20px 0 0;
-      color:#D2D9EC;
-      font-size:clamp(16px, 2vw, 19px);
-      line-height:1.6;
-    }
-    .video-intro .btn{margin-top:26px}
-    .video-intro .youtube-cta{
-      padding:17px 22px;
-      font-size:clamp(16px, 2vw, 20px);
-      box-shadow:0 12px 32px rgba(34,211,238,.22);
-    }
-
-    .cascade-gallery{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:20px;
-      margin-top:16px;
-      padding:14px;
-      border-radius:16px;
-      border:1px solid rgba(30,42,85,.85);
-      background: linear-gradient(180deg, rgba(11,16,32,.5), rgba(11,16,32,.18));
-      overflow:hidden;
-    }
-    .cascade-column{
-      position:relative;
-      height:340px;
-      overflow:hidden;
-      border-radius:14px;
-      border:1px solid rgba(124,149,214,.2);
-      background: rgba(7,10,18,.2);
-    }
-    .cascade-track{
-      position:absolute;
-      inset:0;
-      display:flex;
-      gap:16px;
-      align-items:center;
-      width:max-content;
-      padding:0 10px;
-      animation: cascadeLeft 36s linear infinite;
-    }
-    .cascade-column:hover .cascade-track{animation-play-state: paused;}
-    @keyframes cascadeLeft {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .cascade-item{
-      flex:0 0 auto;
-      width:210px;
-      height:190px;
-      border-radius:14px;
-      overflow:hidden;
-      border:1px solid rgba(124,149,214,.4);
-      background: rgba(7,10,18,.45);
-      box-shadow: 0 12px 26px rgba(0,0,0,.24);
-    }
-    .cascade-item.tall{height:230px}
-    .cascade-item img, .cascade-item video{
-      width:100%; height:100%; display:block; object-fit:cover; background:#071024;
-    }
-
-    .lightbox-overlay{
-      position:fixed;
-      inset:0;
-      display:none;
-      align-items:center;
-      justify-content:center;
-      padding:28px;
-      background: rgba(2, 5, 12, 0.88);
-      z-index:1000;
-      backdrop-filter: blur(6px);
-    }
-    .lightbox-overlay.visible{display:flex}
-    .lightbox-content{
-      position:relative;
-      max-width:min(94vw, 1100px);
-      max-height:88vh;
-      border-radius:18px;
-      overflow:hidden;
-      border:1px solid rgba(124,149,214,.28);
-      background: rgba(7,10,18,.8);
-      box-shadow: 0 40px 80px rgba(0,0,0,.55);
-    }
-    .lightbox-content img,
-    .lightbox-content video{
-      display:block;
-      max-width:100%;
-      max-height:88vh;
-      width:auto;
-      height:auto;
-      background:#050914;
-    }
-    .lightbox-close{
-      position:absolute;
-      top:12px;
-      right:12px;
-      width:36px;
-      height:36px;
-      border:none;
-      border-radius:50%;
-      background: rgba(7,10,18,.8);
-      color:#fff;
-      font-size:22px;
-      line-height:1;
-      cursor:pointer;
-      border:1px solid rgba(124,149,214,.35);
-    }
-
-    /* Footer */
-    footer{
-      margin-top:34px;
-      padding-top:20px;
-      border-top:1px solid rgba(30,42,85,.7);
-      color:var(--muted);
-      font-size:13px;
-      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sagar Tailor | Aerospace Engineer</title>
+  <meta name="description" content="Sagar Tailor, aerospace engineer in Dubai. Aircraft maintenance at Emirates Engineering, CFD, CAD, wind-tunnel testing and a scratch-built RC aircraft.">
+  <meta property="og:title" content="Sagar Tailor | Aerospace Engineer">
+  <meta property="og:description" content="Projects, experience and contact details for Sagar Tailor, aerospace engineer.">
+  <meta property="og:image" content="media/sagar-hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/sagar-hero.webp">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-
 <body>
-  <div class="nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
-        <div>
-          <div style="font-size:14px; color:var(--muted); font-weight:650;">Portfolio</div>
-          <div style="font-size:15px;">Sagar Tailor</div>
-        </div>
-      </div>
 
-      <nav class="links" aria-label="Primary">
-        <a href="#profile">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top">Sagar Tailor</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-stage">
+    <p class="badge"><span class="badge-mark" aria-hidden="true">✦</span> CSWA certified · Emirates Engineering trainee</p>
+
+    <h1 id="hero-title" class="hero-title">
+      <span class="hero-hi">Hi, I'm Sagar</span>
+      <em class="hero-role">Aerospace Engineer</em>
+    </h1>
+
+    <figure class="hero-photo">
+      <img src="media/sagar-hero.webp" width="979" height="1063" alt="Sagar Tailor in a navy blazer, smiling" fetchpriority="high">
+    </figure>
+
+    <p class="status"><span class="status-dot" aria-hidden="true"></span> Open to graduate roles</p>
+
+    <p class="hero-blurb">Curious about how aircraft are designed, built, tested and maintained, and happiest taking a problem from theory to something real.</p>
+
+    <div class="hero-proof">
+      <div class="proof-faces" aria-hidden="true">
+        <img src="media/ek/ek-03-sm.jpg" alt="" width="40" height="40">
+        <img src="media/rc/rc-video-11.jpg" alt="" width="40" height="40">
+        <img src="media/ek/ek-02-sm.jpg" alt="" width="40" height="40">
+      </div>
+      <p>Hands-on with the <b>A380</b> and <b>B777</b> at Emirates Engineering, Dubai</p>
     </div>
+
+    <a class="btn btn-dark hero-cta" href="#contact"><span aria-hidden="true">→</span> Get in touch</a>
   </div>
 
-  <section class="video-intro" aria-labelledby="video-intro-title">
-    <img class="video-intro-image" src="photo.jpeg" alt="" aria-hidden="true" />
-    <div class="video-intro-shade" aria-hidden="true"></div>
-    <div class="video-intro-content">
-      <p class="video-intro-label">Aerospace Engineer · Dubai, UAE</p>
-      <h1 id="video-intro-title">Get to know me.</h1>
-      <p class="video-intro-copy">The curiosity, hands-on experiences, and engineering journey behind my work.</p>
-      <a class="btn primary youtube-cta" href="https://youtu.be/8YhAUcIhGr0" target="_blank" rel="noopener noreferrer">
-        <span>Click here to watch on YouTube</span><small>↗</small>
-      </a>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <div class="hero" id="profile">
-      <div class="card hero-left">
-        <div class="kicker"><span class="dot"></span> Aerospace Engineer</div>
-        <h1>Sagar Tailor<br>Aerospace Engineer</h1>
-        <p class="sub">
-         I am  driven by curiosity and hands-on problem solving with a genuine fascination with how aircraft are designed, built, tested, and maintained.
-
-<br>My experience spans aircraft maintenance, aerodynamic analysis, CAD, CFD, and experimental testing from working around commercial aircraft to designing and flight-testing my own RC aircraft and investigating wind-tunnel flow quality. I enjoy taking an engineering problem from theory to practical application, learning through testing, and improving a solution when reality doesn’t go exactly as planned. </br>
-
-This portfolio showcases the projects, experiences, and lessons that have shaped me as an engineer and my continuous pursuit of becoming a better one.        </p>
-
-        <div class="cta-row">
-          <a class="btn primary" href="#contact">Contact <small>↗</small></a>
-          <a class="btn" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="btn" href="mailto:sagar.p.tailor@gmail.com" target="_blank" rel="noreferrer">Email</a>
-          <a class="btn" href="#projects">View Work</a>
-        </div>
-
-      </div>
-
-      <aside class="card hero-focus" aria-labelledby="hero-focus-title">
-        <p class="hero-focus-label">At a glance</p>
-        <h2 id="hero-focus-title">Engineering in practice</h2>
-        <div class="tags">
-          <span class="tag accent">Aircraft systems</span>
-          <span class="tag violet">CFD &amp; FEA</span>
-          <span class="tag orange">Safety-first mindset</span>
-          <span class="tag">Dubai, UAE</span>
-        </div>
-      </aside>
-    </div>
-
-    <section id="experience">
-      <div class="section-head">
-        <div>
-          <h2>Work Experience</h2>
-          <p>Hands-on maintenance and engineering support in a live aircraft environment.</p>
-        </div>
-      </div>
-
-      <div class="card experience-card">
-        <h3>Aircraft Maintenance Trainee Intern — Emirates (EK Engineering)</h3>
-        <div class="experience-meta">Jan 2026 – May 2026</div>
-        <ul>
-         <ul>
-  <li>Completed a 5-month rotational placement across Hangers, Wheels & Brakes, Engine, Structures, and Cabin Workshops, gaining hands-on exposure to aircraft maintenance operations.</li>
-
-  <li>Supported aircraft inspection and maintenance activities, including assembly, disassembly, inspection, and repair procedures using specialized tooling and approved maintenance practices.</li>
-
-  <li>Maintained strict adherence to safety procedures, PPE requirements, FOD-control practices, and technical documentation standards within a safety-critical environment.</li>
-
-  <li>Assisted with A380 main wheel, brake, and tire maintenance, and independently performed a B777 fan cowl dry-cycle check to verify correct operation.</li>
-
-  <li>Performed NDT inspection tasks to identify cracks and defects on structural screws and panels; also supported A380 belly-panel replacement and roller-assembly work in the forward and aft cargo bays.</li>
-
-  <li>Applied job-card workflows and engineering documentation including ATA 100, S1000D, AMM, and CMM to support maintenance activities, part traceability, and configuration control.</li>
-</ul>
-        </ul>
-
-        <div class="media-shell" aria-label="EK Engineering media gallery">
-          <div class="media-track" id="mediaTrack"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-head">
-        <div>
-          <h2>Projects</h2>
-          <p>Selected work designed around engineering thinking and real-world aviation outcomes.</p>
-        </div>
-      </div>
-
-      <div class="project-grid">
-        <article class="card proj">
-          <div class="proj-top">
-            <div>
-              <h3>Original Fixed-Wing Aircraft:  Design, Fabrication &amp; Flight Test</h3>
-              <p style="margin:0; color:var(--muted); font-size:14px;">
-              </p>
-            </div>
-            <div class="pill">Design / Fabrication</div>
-          </div>
-          <ul>
-            <li><b>Goal:</b>
-              <ul>
-                <li>Design, fabricate, and flight-test a fixed-wing RC aircraft integrating aerodynamics, propulsion, structures, flight controls, and electronics.</li>
-                <li>Apply aerospace concepts through an iterative design-build-test process.</li>
-              </ul>
-            </li>
-            <li><b>Approach:</b>
-              <ul>
-                <li>Developed the aircraft configuration and components in SolidWorks, including the airframe, propulsion arrangement, and custom components.</li>
-                <li>Fabricated a lightweight foam-board aircraft and integrated its control surfaces, servos, motors, ESCs, and battery system.</li>
-                <li>Designed and 3D-printed custom motor mounts and landing-gear components to address fabrication and integration challenges.</li>
-                <li>Evaluated thrust-to-weight ratio, wing loading, lift coefficient, drag, and stall speed.</li>
-                <li>Built and tested an initial twin-motor configuration.</li>
-                <li>Investigated instability during testing, including yaw behaviour, thrust imbalance, motor alignment, and weight distribution.</li>
-                <li>Redesigned the aircraft around a single motor, repositioning electronics, modifying the wing and control system, and reducing aircraft mass.</li>
-              </ul>
-            </li>
-            <li><b>Outcome:</b>
-              <ul>
-                <li>Reduced aircraft mass from approximately 740 g to 600 g, a 19% reduction.</li>
-                <li>Achieved a calculated thrust-to-weight ratio of 1.50.</li>
-                <li>Transitioned from an unstable twin-motor setup to controlled powered flight with the redesigned aircraft.</li>
-                <li>Used flight tests to identify differences between theoretical predictions and real aircraft stability, stall behaviour, and control response.</li>
-                <li>Completed an end-to-end design, analysis, fabrication, testing, and redesign cycle.</li>
-              </ul>
-            </li>
-          </ul>
-
-          <div class="cascade-gallery" id="fixedWingGallery" aria-label="Fixed-wing aircraft media gallery"></div>
-
-          <div class="links" style="display:flex">
-          </div>
-        </article>
-
-        <article class="card proj">
-          <div class="proj-top">
-            <div>
-               <h3>Turbulence Model Accuracy on a Low-Reynolds-Number E387 Airfoil</h3>
-            </div>
-            <div class="pill">CFD / ANSYS</div>
-          </div>
-          <ul>
-            <li><b>Goal:</b>
-              <ul>
-                <li>Compare k–ω SST and Transition SST (γ–Reθ) predictions for the E387 airfoil at low Reynolds numbers.</li>
-                <li>Determine which model better represents transitional flow by validating against experimental wind-tunnel data.</li>
-              </ul>
-            </li>
-            <li><b>Approach:</b>
-              <ul>
-                <li>Developed a 2D E387 airfoil CFD model in ANSYS Fluent at Re = 200,000 and 300,000.</li>
-                <li>Simulated multiple angles of attack using both turbulence models.</li>
-                <li>Compared lift coefficient, drag coefficient, and lift-to-drag ratio against UIUC experimental data.</li>
-                <li>Quantified prediction errors for each model and operating condition, beyond checking solver convergence.</li>
-                <li>Analysed pressure, skin-friction, and velocity contours to investigate transition, separation, and stall behaviour.</li>
-                <li>Identified limitations of steady RANS modelling at higher angles of attack, where solutions became oscillatory and separation-dominated.</li>
-              </ul>
-            </li>
-            <li><b>Outcome:</b>
-              <ul>
-                <li>Found that Transition SST generally agreed better with experimental data in the stable pre-stall region.</li>
-                <li>Achieved lift-prediction errors as low as 0.5% at Re = 200,000 and 1.8% at Re = 300,000 using Transition SST.</li>
-                <li>Found k–ω SST drag-prediction errors above 40% at several Re = 200,000 conditions, showing the value of transition modelling at low Reynolds numbers.</li>
-                <li>Demonstrated that model selection and validation significantly affect the reliability of CFD predictions.</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="links" style="display:flex">
-            <a class="btn" href="REPORT AEROSPACE APPLICATION 1.pdf" target="_blank" rel="noopener noreferrer">Report &amp; Case Study</a>
-          </div>
-        </article>
-
-        <article class="card proj">
-          <div class="proj-top">
-            <div>
-              <h3>RTA Feasibility Study — Drones in Traffic Engineering &amp; Planning</h3>
-          
-            </div>
-            <div class="pill">Research / Innovation</div>
-          </div>
-          <ul>
-            <li><b>Role:</b>
-              <ul>
-                <li>Selected as 1 of 5 student volunteers for a university-wide pilot partnership.</li>
-                <li>Worked with AtkinsRealis and the Roads and Transport Authority.</li>
-              </ul>
-            </li>
-            <li><b>Focus:</b>
-              <ul>
-                <li>Evaluated drone applications in traffic engineering.</li>
-                <li>Considered operational and regulatory constraints.</li>
-              </ul>
-            </li>
-            <li><b>Outcome:</b>
-              <ul>
-                <li>Contributed to early-stage feasibility research on drone-based traffic monitoring and planning.</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="links" style="display:flex">
-          </div>
-        </article>
-
-        <article class="card proj">
-          <div class="proj-top">
-            <div>
-              <h3>Flow Quality Characterisation &amp; Honeycomb Straightener Evaluation of the AF1300 Wind Tunnel</h3>
-            </div>
-            <div class="pill">Experimental Aerodynamics</div>
-          </div>
-          <ul>
-            <li><b>Goal:</b>
-              <ul>
-                <li>Characterise the existing flow quality of the AF1300 low-speed wind tunnel.</li>
-                <li>Determine whether low-cost honeycomb flow-straighteners improve flow uniformity, angularity, boundary-layer development, and steadiness.</li>
-                <li>Identify a practical operating envelope for future aerodynamic testing.</li>
-              </ul>
-            </li>
-            <li><b>Approach:</b>
-              <ul>
-                <li>Developed a methodology to characterise the empty AF1300 test section.</li>
-                <li>Used traversable Pitot-static measurements and the AFA6/VDAS pressure-acquisition system to collect velocity and pressure data.</li>
-                <li>Measured velocity variation across the test section to assess flow uniformity.</li>
-                <li>Measured near-wall velocity profiles at multiple longitudinal positions to investigate boundary-layer development.</li>
-                <li>Investigated pitch and yaw flow angularity where instrumentation allowed, and recorded pressure over time to assess flow steadiness.</li>
-                <li>Designed stacked and staggered removable honeycomb flow-conditioning concepts in CAD and 3D-printed them for testing without permanent tunnel modifications.</li>
-                <li>Compared both configurations with the uncorrected baseline under consistent conditions.</li>
-              </ul>
-            </li>
-            <li><b>Outcome:</b>
-              <ul>
-                <li>The project is ongoing; final experimental results have not yet been established.</li>
-                <li>The methodology will provide a structured characterisation of the AF1300's existing flow quality.</li>
-                <li>Testing will determine whether either honeycomb configuration measurably improves flow over the baseline.</li>
-                <li>The final study will define a usable spatial and operating envelope and recommend flow-conditioning options.</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="links" style="display:flex">
-          </div>
-        </article>
-      </div>
-    </section>
-
- 
-<section id="skills">
-  <div class="section-head">
-    <div>
-      <h2>Skills & Technical Competencies</h2>
-      <p>
-        Engineering knowledge, technical software proficiency,
-        and practical aircraft maintenance capabilities.
-      </p>
-    </div>
-  </div>
-
-  <div class="grid">
-
-    <!-- ENGINEERING -->
-    <div class="card tile col-4">
-      <h3>Aircraft & Engineering</h3>
-      <p>
-        Knowledge of aircraft systems, structural components,
-        aerospace principles, maintenance practices, inspection
-        techniques, and engineering problem-solving.
-      </p>
-
-      <div class="tags">
-        <span class="tag accent">Aircraft Systems</span>
-        <span class="tag violet">Aircraft Structures</span>
-        <span class="tag">Aircraft Maintenance</span>
-        <span class="tag">NDT & Inspection</span>
-        <span class="tag">Aerospace Fundamentals</span>
-        <span class="tag">Technical Troubleshooting</span>
-        <span class="tag">CFD</span>
-        <span class="tag">FEA</span>
-      </div>
-    </div>
-
-    <!-- SOFTWARE -->
-    <div class="card tile col-4">
-      <h3>Software & Engineering Tools</h3>
-      <p>
-        Application of CAD modelling, engineering simulation,
-        computational analysis, and design tools for aerospace
-        engineering projects.
-      </p>
-
-      <div class="tags">
-        <span class="tag accent">CATIA V5</span>
-        <span class="tag">SolidWorks</span>
-        <span class="tag violet">ANSYS Fluent</span>
-        <span class="tag">ANSYS Mechanical</span>
-        <span class="tag">AutoCAD</span>
-        <span class="tag">Fusion 360</span>
-        <span class="tag orange">MATLAB</span>
-        <span class="tag">3D Modelling</span>
-        <span class="tag">Technical Reporting</span>
-      </div>
-    </div>
-
-    <!-- PROFESSIONAL -->
-    <div class="card tile col-4">
-      <h3>Maintenance & Professional</h3>
-      <p>
-        Practical exposure to aircraft maintenance environments,
-        technical documentation, workshop procedures, safety
-        compliance, and engineering teamwork.
-      </p>
-
-      <div class="tags">
-        <span class="tag orange">AMM / CMM</span>
-        <span class="tag">ATA 100</span>
-        <span class="tag">S1000D</span>
-        <span class="tag violet">GD&T</span>
-        <span class="tag">Job Cards</span>
-        <span class="tag">PPE & FOD</span>
-        <span class="tag accent">Technical Documentation</span>
-        <span class="tag">Team Collaboration</span>
-        <span class="tag">Procedural Compliance</span>
-      </div>
-    </div>
-
+  <!-- tools marquee -->
+  <div class="marquee" aria-label="Software I use">
+    <ul class="marquee-track">
+      <li>CATIA V5</li><li>SolidWorks</li><li>ANSYS Fluent</li><li>ANSYS Mechanical</li><li>AutoCAD</li><li>Fusion 360</li><li>MATLAB</li><li>Python <small>learning</small></li>
+      <li aria-hidden="true">CATIA V5</li><li aria-hidden="true">SolidWorks</li><li aria-hidden="true">ANSYS Fluent</li><li aria-hidden="true">ANSYS Mechanical</li><li aria-hidden="true">AutoCAD</li><li aria-hidden="true">Fusion 360</li><li aria-hidden="true">MATLAB</li><li aria-hidden="true">Python <small>learning</small></li>
+    </ul>
   </div>
 </section>
 
+<!-- ============ SHOWCASE ============ -->
+<section class="wrap showcase-wrap" aria-labelledby="showcase-title">
+  <div class="showcase-tab"><h2 id="showcase-title">Projects</h2><span>Click a photo to open its project</span></div>
+  <div class="showcase" id="showcase"></div>
+  <a class="sticker" href="#projects" aria-label="Go to all projects">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circ">ALL PROJECTS ✦ ALL PROJECTS ✦ </textPath></text></svg>
+    <span aria-hidden="true">↓</span>
+  </a>
+</section>
 
-    <section id="education">
-      <div class="section-head">
-        <div>
-          <h2>Education</h2>
-          <p>Academic foundation relevant to aviation and aerospace engineering.</p>
+<!-- ============ ABOUT ============ -->
+<section class="band about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-statement">
+      <p class="kicker">/ About me</p>
+      <h2 id="about-title" class="statement">I'm driven by curiosity and hands-on problem solving, <span>and I like improving a solution when reality doesn't go to plan.</span></h2>
+      <ul class="float-chips" aria-label="Areas">
+        <li style="--x:2%;--y:8%"><i style="--c:#f97316"></i>Aircraft maintenance</li>
+        <li style="--x:4%;--y:52%"><i style="--c:#3b82f6"></i>CFD &amp; FEA</li>
+        <li style="--x:1%;--y:86%"><i style="--c:#111"></i>CAD</li>
+        <li style="--x:80%;--y:6%"><i style="--c:#eab308"></i>Wind tunnels</li>
+        <li style="--x:84%;--y:48%"><i style="--c:#a855f7"></i>Flight testing</li>
+        <li style="--x:79%;--y:86%"><i style="--c:#22c55e"></i>Safety first</li>
+      </ul>
+    </div>
+
+    <p class="hint"><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span> a card to read more</p>
+
+    <div class="about-grid">
+      <figure class="about-portrait reveal" tabindex="0">
+        <img src="media/sagar-cutout.webp" width="900" height="1007" alt="Portrait of Sagar Tailor in a suit and tie" loading="lazy">
+        <figcaption class="reveal-body">
+          <b>Sagar Tailor</b>
+          <span>Aerospace engineer · Dubai, UAE</span>
+          <a class="mini-link" href="https://youtu.be/8YhAUcIhGr0" target="_blank" rel="noopener">▶ Watch “Get to know me” on YouTube</a>
+        </figcaption>
+      </figure>
+
+      <article class="about-card reveal" tabindex="0">
+        <span class="num">01</span>
+        <h3>Who I am</h3>
+        <div class="reveal-body">
+          <p>I have a genuine fascination with how aircraft are designed, built, tested and maintained, and I learn best with my hands on the problem.</p>
         </div>
+      </article>
+
+      <article class="about-card reveal" tabindex="0">
+        <span class="num">02</span>
+        <h3>What I've done</h3>
+        <div class="reveal-body">
+          <p>Aircraft maintenance, aerodynamic analysis, CAD, CFD and experimental testing. I've worked around commercial aircraft, designed and flight-tested my own RC aircraft, and investigated wind-tunnel flow quality.</p>
+        </div>
+      </article>
+
+      <article class="about-card reveal" tabindex="0">
+        <span class="num">03</span>
+        <h3>How I work</h3>
+        <div class="reveal-body">
+          <p>I take an engineering problem from theory to practical application, learn through testing, and improve the design when reality doesn't match the prediction.</p>
+        </div>
+      </article>
+
+      <article class="about-card reveal" tabindex="0">
+        <span class="num">04</span>
+        <h3>What's next</h3>
+        <div class="reveal-body">
+          <p>Looking for graduate roles in aircraft design, structures, simulation and manufacturing. I'm also learning Python to automate analysis work.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="band process" aria-labelledby="process-title">
+  <div class="wrap">
+    <p class="kicker center">/ My process</p>
+    <h2 id="process-title" class="section-title center">Here's how I work</h2>
+    <div class="steps">
+      <svg class="steps-line" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true"><path d="M40 90 C200 -10 300 130 450 50 S720 -20 860 80"/></svg>
+      <article class="step reveal" tabindex="0" style="--r:-4deg">
+        <span class="step-num">01</span>
+        <h3>Design</h3>
+        <div class="reveal-body"><p>CAD in SolidWorks, CATIA V5 and Fusion 360, with GD&amp;T and manufacture in mind. Custom parts get 3D-printed.</p></div>
+      </article>
+      <article class="step reveal" tabindex="0" style="--r:3deg">
+        <span class="step-num">02</span>
+        <h3>Simulate</h3>
+        <div class="reveal-body"><p>CFD in ANSYS Fluent, checked against wind-tunnel data, and FEA in ANSYS Mechanical when a part carries load.</p></div>
+      </article>
+      <article class="step reveal" tabindex="0" style="--r:-2deg">
+        <span class="step-num">03</span>
+        <h3>Build &amp; test</h3>
+        <div class="reveal-body"><p>Fabrication, hangar work and flight tests. When the test disagrees with the theory, I find out why and redesign.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="band work" id="projects" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="kicker center">/ Selected work</p>
+    <h2 id="work-title" class="section-title center">Projects</h2>
+    <p class="hint center"><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span> a project for the summary, click to open it and read the full story</p>
+
+    <div class="work-grid">
+
+      <article class="project reveal" tabindex="0">
+        <div class="project-cover">
+          <video muted loop playsinline preload="none" poster="media/rc/rc-video-19.jpg" data-autoplay>
+            <source src="media/rc/rc-video-19.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="project-meta">
+          <h3>Original fixed-wing aircraft: design, fabrication &amp; flight test</h3>
+          <ul class="pills"><li>Design / Fabrication</li><li>SolidWorks</li><li>Flight test</li></ul>
+        </div>
+        <div class="project-overlay reveal-body">
+          <p>Designed, built and flight-tested a foam-board RC aircraft. The first twin-motor layout was unstable, so I redesigned it around a single motor and cut the weight.</p>
+          <ul class="stats"><li><b>740 → 600 g</b>mass</li><li><b>−19%</b>weight</li><li><b>1.50</b>thrust-to-weight</li></ul>
+          <button class="btn btn-dark" type="button" data-open="p-rc">Read the full project <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <article class="project reveal" tabindex="0">
+        <div class="project-cover cover-svg">
+          <svg viewBox="0 0 320 200" role="img" aria-label="E387 airfoil with streamlines">
+            <g fill="none" stroke="#6b7a55" stroke-width="1.2" opacity=".6">
+              <path d="M0 62 C90 62 120 48 180 50 S270 64 320 66"/><path d="M0 80 C90 80 110 66 170 68 S270 82 320 84"/>
+              <path d="M0 134 C100 134 140 138 200 132 S280 120 320 122"/><path d="M0 152 C100 152 150 156 210 150 S290 140 320 142"/>
+            </g>
+            <path d="M40 112 C52 88 110 82 160 86 C210 90 260 104 284 116 C250 118 200 120 150 120 C100 120 56 122 40 112 Z" fill="#1b1f17"/>
+            <path d="M70 100 C100 94 140 94 170 97" fill="none" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="40" y="186" font-size="12" fill="#4b5244" font-family="Inter Tight, sans-serif">E387 · Re = 200,000 / 300,000</text>
+          </svg>
+        </div>
+        <div class="project-meta">
+          <h3>Turbulence model accuracy on a low-Reynolds-number E387 airfoil</h3>
+          <ul class="pills"><li>CFD / ANSYS</li><li>Validation</li></ul>
+        </div>
+        <div class="project-overlay reveal-body">
+          <p>Compared k–ω SST and Transition SST in ANSYS Fluent against UIUC wind-tunnel data. Transition SST matched the pre-stall region better.</p>
+          <ul class="stats"><li><b>0.5%</b>lift error, Re 200k</li><li><b>1.8%</b>lift error, Re 300k</li><li><b>&gt;40%</b>k–ω SST drag error</li></ul>
+          <button class="btn btn-dark" type="button" data-open="p-cfd">Read the full project <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <article class="project reveal" tabindex="0">
+        <div class="project-cover cover-svg">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Wind tunnel contraction with a honeycomb flow straightener">
+            <path d="M20 40 L120 40 L200 76 L300 76 L300 124 L200 124 L120 160 L20 160 Z" fill="#fff" stroke="#1b1f17" stroke-width="2.5"/>
+            <g fill="none" stroke="#1b1f17" stroke-width="1.5" class="honeycomb"></g>
+            <g fill="none" stroke="#65a30d" stroke-width="2" stroke-linecap="round"><path d="M140 100 H290"/><path d="M190 88 H290" opacity=".6"/><path d="M190 112 H290" opacity=".6"/></g>
+            <text x="22" y="186" font-size="12" fill="#4b5244" font-family="Inter Tight, sans-serif">3D-printed honeycomb straightener</text>
+          </svg>
+        </div>
+        <div class="project-meta">
+          <h3>Flow quality &amp; honeycomb straightener evaluation, AF1300 wind tunnel</h3>
+          <ul class="pills"><li>Experimental aerodynamics</li><li>Ongoing</li></ul>
+        </div>
+        <div class="project-overlay reveal-body">
+          <p>Characterising the empty AF1300 test section with Pitot-static traverses, then testing stacked and staggered 3D-printed honeycomb straighteners against the baseline.</p>
+          <ul class="stats"><li><b>2</b>honeycomb concepts</li><li><b>0</b>permanent tunnel changes</li><li><b>Ongoing</b>results pending</li></ul>
+          <button class="btn btn-dark" type="button" data-open="p-tunnel">Read the full project <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <article class="project reveal" tabindex="0">
+        <div class="project-cover cover-svg">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Drone hovering above a road">
+            <path d="M0 170 L320 170 L320 200 L0 200 Z" fill="#1b1f17" opacity=".85"/>
+            <path d="M0 140 L320 140 L320 170 L0 170 Z" fill="#6b7a55" opacity=".5"/>
+            <path d="M20 155 H60 M100 155 H140 M180 155 H220 M260 155 H300" stroke="#fff" stroke-width="3"/>
+            <path d="M130 70 L190 70 L184 84 L136 84 Z" fill="#1b1f17"/>
+            <path d="M110 64 H150 M170 64 H210" stroke="#1b1f17" stroke-width="3" stroke-linecap="round"/>
+            <path d="M130 70 L112 64 M190 70 L208 64" stroke="#1b1f17" stroke-width="3"/>
+            <path d="M160 84 L120 138 M160 84 L200 138" stroke="#65a30d" stroke-width="1.6" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="project-meta">
+          <h3>RTA feasibility study: drones in traffic engineering &amp; planning</h3>
+          <ul class="pills"><li>Research / Innovation</li><li>Industry pilot</li></ul>
+        </div>
+        <div class="project-overlay reveal-body">
+          <p>One of 5 student volunteers on a university pilot with AtkinsRéalis and Dubai's Roads and Transport Authority, evaluating drone use in traffic engineering.</p>
+          <ul class="stats"><li><b>1 of 5</b>students selected</li><li><b>RTA</b>+ AtkinsRéalis</li></ul>
+          <button class="btn btn-dark" type="button" data-open="p-rta">Read the full project <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="band experience" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="exp-head">
+      <div>
+        <p class="kicker">/ Experience</p>
+        <h2 id="exp-title" class="section-title">Aircraft maintenance trainee intern, <em>Emirates Engineering</em></h2>
+        <p class="exp-when">January to May 2026 · Dubai</p>
       </div>
-
-      <div class="grid">
-        <div class="card tile col-12">
-          <h3>Applied Bachelor's in Aerospace Engineering</h3>
-          <p>
-            <b style="color:var(--text)">Emirates Aviation University</b> | Jan 2024 – December 2026 <br />
-            GPA: 3.46/4. Strong foundation in aerospace systems, applied engineering practice, and technical problem solving.
-          </p>
-        </div>
-        <div class="card tile col-12">
-          <h3>Applied Bachelor's in Aerospace Engineering</h3>
-          <p>
-            <b style="color:var(--text)">Coventry University</b> | Ending December 2026
-          </p>
-        </div>
-
-      <div class="card tile col-12" style="margin-top:14px;">
-        <h3>Relevant Coursework</h3>
-        <div class="tags">
-          <span class="tag accent">Aerodynamics</span>
-          <span class="tag">Aircraft Design</span>
-          <span class="tag violet">Aircraft Structures</span>
-          <span class="tag">Flight Mechanics</span>
-          <span class="tag orange">Propulsion Systems</span>
-          <span class="tag">CFD</span>
-          <span class="tag">Fluid Mechanics</span>
-          <span class="tag accent">Thermodynamics</span>
-          <span class="tag">Strength of Materials</span>
-          <span class="tag violet">Aerospace Materials &amp; Manufacturing</span>
-          <span class="tag">Aircraft Stability &amp; Control</span>
-          <span class="tag orange">Avionics Fundamentals</span>
-        </div>
+      <div class="exp-intro">
+        <p>A five-month rotation across the Hangars, Wheels &amp; Brakes, Engine, Structures and Cabin workshops: assembly, disassembly, inspection and repair with specialised tooling and approved maintenance practices.</p>
+        <ul class="pills big"><li>A380</li><li>B777</li></ul>
       </div>
-    </section>
+    </div>
 
-    <section id="certifications">
-      <div class="section-head">
-        <div>
-          <h2>Certifications</h2>
-          <p>Professional training and credentials relevant to aerospace and engineering practice.</p>
-        </div>
+    <p class="hint"><span class="hint-hover">Hover</span><span class="hint-tap">Tap</span> a highlight to read what I did</p>
+    <div class="exp-grid">
+      <article class="exp-card reveal" tabindex="0">
+        <h3>Wheels &amp; brakes</h3>
+        <div class="reveal-body"><p>Assisted with A380 main wheel, brake and tyre maintenance.</p></div>
+      </article>
+      <article class="exp-card reveal" tabindex="0">
+        <h3>Engine</h3>
+        <div class="reveal-body"><p>Independently performed a B777 fan cowl dry-cycle check to verify correct operation.</p></div>
+      </article>
+      <article class="exp-card reveal" tabindex="0">
+        <h3>Structures &amp; NDT</h3>
+        <div class="reveal-body"><p>NDT inspections for cracks and defects on structural screws and panels. Supported A380 belly-panel replacement and roller-assembly work in the forward and aft cargo bays.</p></div>
+      </article>
+      <article class="exp-card reveal" tabindex="0">
+        <h3>Documentation</h3>
+        <div class="reveal-body"><p>Job-card workflows with ATA 100, S1000D, AMM and CMM for part traceability and configuration control.</p></div>
+      </article>
+      <article class="exp-card reveal" tabindex="0">
+        <h3>Safety</h3>
+        <div class="reveal-body"><p>Strict adherence to safety procedures, PPE, FOD control and documentation standards in a safety-critical environment.</p></div>
+      </article>
+    </div>
+
+    <p class="exp-open"><button class="btn btn-dark" type="button" data-open="p-ek">Open the full experience <span aria-hidden="true">↗</span></button></p>
+
+    <div class="reel" aria-label="Photos and video from Emirates Engineering">
+      <div class="reel-track" id="ekReel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="band skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <p class="kicker center">/ Toolkit</p>
+    <h2 id="skills-title" class="section-title center">Skills &amp; technical competencies</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Aircraft &amp; engineering</h3>
+        <ul class="tags"><li>Aircraft systems</li><li>Aircraft structures</li><li>Aircraft maintenance</li><li>NDT &amp; inspection</li><li>Aerospace fundamentals</li><li>Troubleshooting</li><li>CFD</li><li>FEA</li></ul>
       </div>
-
-      <div class="grid">
-        <div class="card tile col-12">
-          <h3>CSWA Certified SolidWorks Design Associate</h3>
-          <p>Dassault Systèmes · 2026</p>
-          <a class="btn primary" href="CERTIFICATE.png" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">View Certificate</a>
-        </div>
-        <div class="card tile col-6">
-          <h3>British Airways Engineering Job Simulation</h3>
-          
-        </div>
-        <div class="card tile col-6">
-          <h3>GE Aerospace Explore Engineering Job Simulation</h3>
-         
-        </div>
+      <div class="skill-card">
+        <h3>Software &amp; tools</h3>
+        <ul class="tags"><li>CATIA V5</li><li>SolidWorks</li><li>ANSYS Fluent</li><li>ANSYS Mechanical</li><li>AutoCAD</li><li>Fusion 360</li><li>MATLAB</li><li>3D modelling</li><li>Technical reporting</li><li class="learning">Python · learning</li></ul>
       </div>
-    </section>
-
-    <section id="contact">
-      <div class="section-head">
-        <div>
-          <h2>Contact</h2>
-          <p>Open to aviation, aerospace, and engineering opportunities.</p>
-        </div>
+      <div class="skill-card">
+        <h3>Maintenance &amp; professional</h3>
+        <ul class="tags"><li>AMM / CMM</li><li>ATA 100</li><li>S1000D</li><li>GD&amp;T</li><li>Job cards</li><li>PPE &amp; FOD</li><li>Technical documentation</li><li>Teamwork</li><li>Procedural compliance</li></ul>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="grid">
-        <div class="card tile col-8">
-          <h3>Message</h3>
-          <p style="margin-bottom:12px">
-            Email: <a href="mailto:sagar.p.tailor@gmail.com" style="text-decoration:underline;">sagar.p.tailor@gmail.com</a><br />
-            Phone: <a href="tel:+971585733073" style="text-decoration:underline;">+971 58 573 3073</a><br />
-            Location: Dubai, UAE · Open to: graduate engineering roles in aircraft design, structures, simulation, and manufacturing
-          </p>
-
-          <form onsubmit="return openMail(event)">
-            <div class="grid" style="gap:10px">
-              <div class="col-6">
-                <label style="display:block; font-size:12px; color:var(--muted); margin:0 0 6px">Name</label>
-                <input id="name" required
-                  style="width:100%; padding:10px 12px; border-radius:14px; border:1px solid rgba(30,42,85,.85); background:rgba(7,10,18,.35); color:var(--text); outline:none"
-                  placeholder="Your name" />
-              </div>
-              <div class="col-6">
-                <label style="display:block; font-size:12px; color:var(--muted); margin:0 0 6px">Email</label>
-                <input id="email" type="email" required
-                  style="width:100%; padding:10px 12px; border-radius:14px; border:1px solid rgba(30,42,85,.85); background:rgba(7,10,18,.35); color:var(--text); outline:none"
-                  placeholder="you@company.com" />
-              </div>
-              <div class="col-12">
-                <label style="display:block; font-size:12px; color:var(--muted); margin:0 0 6px">Message</label>
-                <textarea id="msg" required rows="4"
-                  style="width:100%; padding:10px 12px; border-radius:14px; border:1px solid rgba(30,42,85,.85); background:rgba(7,10,18,.35); color:var(--text); outline:none"
-                  placeholder="Tell me what you're looking for..."></textarea>
-              </div>
-              <div class="col-12" style="display:flex; gap:10px; flex-wrap:wrap">
-                <button class="btn primary" type="submit">Send Email ↗</button>
-                <a class="btn" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a class="btn" href="#projects">Portfolio</a>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <div class="card tile col-4">
-          <h3>Links</h3>
-          <p style="line-height:1.8">
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" style="text-decoration:underline;">LinkedIn</a><br/>
-            <a href="mailto:sagar.p.tailor@gmail.com" style="text-decoration:underline;">Email</a><br/>
-            <a href="tel:+971585733073" style="text-decoration:underline;">Phone</a><br/>
-            <a href="#contact" style="text-decoration:underline;">Contact</a>
-          </p>
-          <div class="tags">
-            <span class="tag accent">Vibrant</span>
-            <span class="tag violet">Dark</span>
-            <span class="tag orange">Aerospace</span>
-          </div>
-        </div>
+<!-- ============ EDUCATION ============ -->
+<section class="band education" id="education" aria-labelledby="edu-title">
+  <div class="wrap">
+    <p class="kicker">/ Education &amp; certifications</p>
+    <h2 id="edu-title" class="section-title">Graduating December 2026</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Applied Bachelor's in Aerospace Engineering</h3>
+        <p><b>Emirates Aviation University</b> · Jan 2024 to Dec 2026</p>
+        <p><b>Coventry University</b> · ending Dec 2026</p>
+        <p class="gpa">3.46<small>GPA out of 4</small></p>
+        <h4>Relevant coursework</h4>
+        <ul class="tags"><li>Aerodynamics</li><li>Aircraft design</li><li>Aircraft structures</li><li>Flight mechanics</li><li>Propulsion systems</li><li>CFD</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Strength of materials</li><li>Aerospace materials &amp; manufacturing</li><li>Stability &amp; control</li><li>Avionics fundamentals</li></ul>
       </div>
-    </section>
-
-    <footer>
-      <div>© <span id="year"></span> Sagar Tailor</div>
-      <div>Built for aviation, aerospace, and technical opportunities</div>
-    </footer>
-  </main>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const lightboxOverlay = document.createElement('div');
-    lightboxOverlay.className = 'lightbox-overlay';
-    lightboxOverlay.innerHTML = `
-      <div class="lightbox-content">
-        <button class="lightbox-close" type="button" aria-label="Close enlarged media">×</button>
+      <div class="edu-card">
+        <h3>Certifications</h3>
+        <dl class="certs">
+          <div><dt>CSWA, Certified SolidWorks Associate</dt><dd>Dassault Systèmes · 2026 · <button class="text-btn" type="button" data-lightbox="CERTIFICATE.png">View certificate</button></dd></div>
+          <div><dt>British Airways Engineering</dt><dd>Job simulation</dd></div>
+          <div><dt>GE Aerospace Explore Engineering</dt><dd>Job simulation</dd></div>
+        </dl>
       </div>
-    `;
-    document.body.appendChild(lightboxOverlay);
+    </div>
+  </div>
+</section>
 
-    const lightboxContent = lightboxOverlay.querySelector('.lightbox-content');
-    const lightboxClose = lightboxOverlay.querySelector('.lightbox-close');
+<!-- ============ CONTACT ============ -->
+<section class="band contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="kicker center">/ Contact</p>
+    <h2 id="contact-title" class="contact-title">Let's talk about your <em>aircraft</em></h2>
+    <p class="contact-sub">Open to graduate engineering roles in aircraft design, structures, simulation and manufacturing. Based in Dubai, UAE.</p>
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <label>Name<input id="name" name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+        <label class="full">Message<textarea id="msg" name="msg" rows="4" required placeholder="Tell me about the role or project"></textarea></label>
+        <button class="btn btn-dark full" type="submit">Send email <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="contact-links">
+        <a class="contact-pill" href="mailto:sagar.p.tailor@gmail.com"><span>Email</span>sagar.p.tailor@gmail.com</a>
+        <a class="contact-pill" href="tel:+971585733073"><span>Phone</span>+971 58 573 3073</a>
+        <p class="contact-pill"><span>Location</span>Dubai, UAE</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    const openLightbox = (src, isVideo) => {
-      lightboxContent.innerHTML = '';
-      const media = isVideo ? document.createElement('video') : document.createElement('img');
-      media.src = src;
-      media.alt = 'Enlarged media';
-      media.style.maxWidth = '100%';
-      media.style.maxHeight = '88vh';
-      media.style.display = 'block';
+</main>
 
-      if (isVideo) {
-        media.controls = true;
-        media.autoplay = true;
-        media.muted = true;
-        media.loop = true;
-        media.playsInline = true;
-      }
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span class="logo">Sagar Tailor</span>
+    <span>© <span id="year">2026</span> · Aerospace Engineer</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.className = 'lightbox-close';
-      closeBtn.setAttribute('aria-label', 'Close enlarged media');
-      closeBtn.textContent = '×';
-      closeBtn.addEventListener('click', () => lightboxOverlay.classList.remove('visible'));
+<!-- ============ PROJECT DIALOG ============ -->
+<dialog class="project-dialog" id="projectDialog" aria-labelledby="dlgTitle">
+  <button class="dlg-close" type="button" aria-label="Close">×</button>
+  <div class="dlg-content" id="dlgContent"></div>
+</dialog>
 
-      lightboxContent.appendChild(closeBtn);
-      lightboxContent.appendChild(media);
-      lightboxOverlay.classList.add('visible');
-    };
+<!-- ============ LIGHTBOX ============ -->
+<dialog class="lightbox" id="lightbox" aria-label="Media viewer">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-nav lb-next" type="button" aria-label="Next">›</button>
+  <p class="lb-caption" id="lbCaption"></p>
+</dialog>
 
-    const closeLightbox = () => lightboxOverlay.classList.remove('visible');
-    lightboxOverlay.addEventListener('click', (event) => {
-      if (event.target === lightboxOverlay) closeLightbox();
-    });
-    lightboxClose.addEventListener('click', closeLightbox);
+<!-- ============ PROJECT DETAILS ============ -->
+<template id="p-rc">
+  <p class="kicker">Design / Fabrication</p>
+  <h2 id="dlgTitle">Original fixed-wing aircraft: design, fabrication &amp; flight test</h2>
+  <figure class="dlg-feature"><video controls muted autoplay loop playsinline preload="metadata" poster="media/rc/rc-video-19.jpg"><source src="media/rc/rc-video-19.mp4" type="video/mp4"></video><figcaption>Flight test day</figcaption></figure>
+  <ul class="stats"><li><b>740 → 600 g</b>mass</li><li><b>−19%</b>weight</li><li><b>1.50</b>thrust-to-weight</li></ul>
+  <h3>Goal</h3>
+  <ul>
+    <li>Design, fabricate and flight-test a fixed-wing RC aircraft integrating aerodynamics, propulsion, structures, flight controls and electronics.</li>
+    <li>Apply aerospace concepts through an iterative design-build-test process.</li>
+  </ul>
+  <h3>Approach</h3>
+  <ul>
+    <li>Developed the aircraft configuration and components in SolidWorks, including the airframe, propulsion arrangement and custom components.</li>
+    <li>Fabricated a lightweight foam-board aircraft and integrated its control surfaces, servos, motors, ESCs and battery system.</li>
+    <li>Designed and 3D-printed custom motor mounts and landing-gear components to address fabrication and integration challenges.</li>
+    <li>Evaluated thrust-to-weight ratio, wing loading, lift coefficient, drag and stall speed.</li>
+    <li>Built and tested an initial twin-motor configuration.</li>
+    <li>Investigated instability during testing, including yaw behaviour, thrust imbalance, motor alignment and weight distribution.</li>
+    <li>Redesigned the aircraft around a single motor, repositioning electronics, modifying the wing and control system, and reducing aircraft mass.</li>
+  </ul>
+  <h3>Outcome</h3>
+  <ul>
+    <li>Reduced aircraft mass from approximately 740 g to 600 g, a 19% reduction.</li>
+    <li>Achieved a calculated thrust-to-weight ratio of 1.50.</li>
+    <li>Transitioned from an unstable twin-motor setup to controlled powered flight with the redesigned aircraft.</li>
+    <li>Used flight tests to identify differences between theoretical predictions and real aircraft stability, stall behaviour and control response.</li>
+    <li>Completed an end-to-end design, analysis, fabrication, testing and redesign cycle.</li>
+  </ul>
+  <h3>Design</h3>
+  <p class="dlg-note">Airframe, motor mounts and landing gear modelled in SolidWorks.</p>
+  <div class="dlg-gallery" data-gallery="rc-design"></div>
+  <h3>Build</h3>
+  <p class="dlg-note">Foam-board airframe, 3D-printed parts and the electrical system.</p>
+  <div class="dlg-gallery" data-gallery="rc-build"></div>
+  <h3>Testing</h3>
+  <p class="dlg-note">Bench, ground and flight tests, from the unstable twin-motor setup to the single-motor redesign.</p>
+  <div class="dlg-gallery" data-gallery="rc-test"></div>
+</template>
 
-    document.addEventListener('click', (event) => {
-      const target = event.target.closest('img, video');
-      if (!target) return;
+<template id="p-cfd">
+  <p class="kicker">CFD / ANSYS</p>
+  <h2 id="dlgTitle">Turbulence model accuracy on a low-Reynolds-number E387 airfoil</h2>
+  <ul class="stats"><li><b>0.5%</b>lift error, Re 200k</li><li><b>1.8%</b>lift error, Re 300k</li><li><b>&gt;40%</b>k–ω SST drag error</li></ul>
+  <h3>Goal</h3>
+  <ul>
+    <li>Compare k–ω SST and Transition SST (γ–Reθ) predictions for the E387 airfoil at low Reynolds numbers.</li>
+    <li>Determine which model better represents transitional flow by validating against experimental wind-tunnel data.</li>
+  </ul>
+  <h3>Approach</h3>
+  <ul>
+    <li>Developed a 2D E387 airfoil CFD model in ANSYS Fluent at Re = 200,000 and 300,000.</li>
+    <li>Simulated multiple angles of attack using both turbulence models.</li>
+    <li>Compared lift coefficient, drag coefficient and lift-to-drag ratio against UIUC experimental data.</li>
+    <li>Quantified prediction errors for each model and operating condition, beyond checking solver convergence.</li>
+    <li>Analysed pressure, skin-friction and velocity contours to investigate transition, separation and stall behaviour.</li>
+    <li>Identified limitations of steady RANS modelling at higher angles of attack, where solutions became oscillatory and separation-dominated.</li>
+  </ul>
+  <h3>Outcome</h3>
+  <ul>
+    <li>Transition SST generally agreed better with experimental data in the stable pre-stall region.</li>
+    <li>Lift-prediction errors as low as 0.5% at Re = 200,000 and 1.8% at Re = 300,000 using Transition SST.</li>
+    <li>k–ω SST drag-prediction errors above 40% at several Re = 200,000 conditions, showing the value of transition modelling at low Reynolds numbers.</li>
+    <li>Model selection and validation significantly affect the reliability of CFD predictions.</li>
+  </ul>
+  <p><a class="btn btn-dark" href="REPORT%20AEROSPACE%20APPLICATION%201.pdf" target="_blank" rel="noopener">Read the report (PDF) <span aria-hidden="true">↗</span></a></p>
+</template>
 
-      const src = target.currentSrc || target.src || target.getAttribute('src');
-      if (!src) return;
+<template id="p-tunnel">
+  <p class="kicker">Experimental aerodynamics · ongoing</p>
+  <h2 id="dlgTitle">Flow quality characterisation &amp; honeycomb straightener evaluation of the AF1300 wind tunnel</h2>
+  <h3>Goal</h3>
+  <ul>
+    <li>Characterise the existing flow quality of the AF1300 low-speed wind tunnel.</li>
+    <li>Determine whether low-cost honeycomb flow-straighteners improve flow uniformity, angularity, boundary-layer development and steadiness.</li>
+    <li>Identify a practical operating envelope for future aerodynamic testing.</li>
+  </ul>
+  <h3>Approach</h3>
+  <ul>
+    <li>Developed a methodology to characterise the empty AF1300 test section.</li>
+    <li>Used traversable Pitot-static measurements and the AFA6/VDAS pressure-acquisition system to collect velocity and pressure data.</li>
+    <li>Measured velocity variation across the test section to assess flow uniformity.</li>
+    <li>Measured near-wall velocity profiles at multiple longitudinal positions to investigate boundary-layer development.</li>
+    <li>Investigated pitch and yaw flow angularity where instrumentation allowed, and recorded pressure over time to assess flow steadiness.</li>
+    <li>Designed stacked and staggered removable honeycomb flow-conditioning concepts in CAD and 3D-printed them for testing without permanent tunnel modifications.</li>
+    <li>Compared both configurations with the uncorrected baseline under consistent conditions.</li>
+  </ul>
+  <h3>Outcome</h3>
+  <ul>
+    <li>The project is ongoing; final experimental results have not yet been established.</li>
+    <li>The methodology will provide a structured characterisation of the AF1300's existing flow quality.</li>
+    <li>Testing will determine whether either honeycomb configuration measurably improves flow over the baseline.</li>
+    <li>The final study will define a usable spatial and operating envelope and recommend flow-conditioning options.</li>
+  </ul>
+</template>
 
-      const isVideo = target.tagName.toLowerCase() === 'video' || /\.(mp4|mov|webm|avi)$/i.test(src);
-      openLightbox(src, isVideo);
-    });
+<template id="p-rta">
+  <p class="kicker">Research / Innovation</p>
+  <h2 id="dlgTitle">RTA feasibility study: drones in traffic engineering &amp; planning</h2>
+  <h3>Role</h3>
+  <ul>
+    <li>Selected as 1 of 5 student volunteers for a university-wide pilot partnership.</li>
+    <li>Worked with AtkinsRéalis and the Roads and Transport Authority.</li>
+  </ul>
+  <h3>Focus</h3>
+  <ul>
+    <li>Evaluated drone applications in traffic engineering.</li>
+    <li>Considered operational and regulatory constraints.</li>
+  </ul>
+  <h3>Outcome</h3>
+  <ul>
+    <li>Contributed to early-stage feasibility research on drone-based traffic monitoring and planning.</li>
+  </ul>
+</template>
 
-    const mediaFiles = [
-      "EK ENG/0.jpeg",
-      "EK ENG/1.jpeg",
-      "EK ENG/2.jpeg",
-      "EK ENG/3.jpeg",
-      "EK ENG/4.jpeg",
-      "EK ENG/5.jpeg",
-      "EK ENG/6.jpeg",
-      "EK ENG/7.jpeg",
-      "EK ENG/8.jpeg",
-      "EK ENG/9.jpeg",
-      "EK ENG/10.jpeg",
-      "EK ENG/11.mp4"
-    ];
+<template id="p-ek">
+  <p class="kicker">Experience · January to May 2026</p>
+  <h2 id="dlgTitle">Aircraft maintenance trainee intern, Emirates Engineering</h2>
+  <figure class="dlg-feature portrait"><video controls muted autoplay loop playsinline preload="metadata" poster="media/ek/ek-11.jpg"><source src="media/ek/ek-11.mp4" type="video/mp4"></video><figcaption>Cabin workshop</figcaption></figure>
+  <ul class="stats"><li><b>5 months</b>rotational placement</li><li><b>5</b>workshops</li><li><b>A380 · B777</b>aircraft types</li></ul>
+  <h3>What I did</h3>
+  <ul>
+    <li>Completed a 5-month rotational placement across Hangars, Wheels &amp; Brakes, Engine, Structures and Cabin workshops, gaining hands-on exposure to aircraft maintenance operations.</li>
+    <li>Supported aircraft inspection and maintenance activities, including assembly, disassembly, inspection and repair procedures using specialised tooling and approved maintenance practices.</li>
+    <li>Maintained strict adherence to safety procedures, PPE requirements, FOD-control practices and technical documentation standards within a safety-critical environment.</li>
+    <li>Assisted with A380 main wheel, brake and tyre maintenance, and independently performed a B777 fan cowl dry-cycle check to verify correct operation.</li>
+    <li>Performed NDT inspection tasks to identify cracks and defects on structural screws and panels; also supported A380 belly-panel replacement and roller-assembly work in the forward and aft cargo bays.</li>
+    <li>Applied job-card workflows and engineering documentation including ATA 100, S1000D, AMM and CMM to support maintenance activities, part traceability and configuration control.</li>
+  </ul>
+  <h3>On the floor</h3>
+  <div class="dlg-gallery" data-gallery="ek-floor"></div>
+  <h3>Training logbook</h3>
+  <div class="dlg-gallery" data-gallery="ek-log"></div>
+</template>
 
-    const fixedWingMediaFiles = [
-      "Photos-1-001/03CFDEEB-DCA6-4B33-901B-8E9982E812FB.mp4",
-      "Photos-1-001/0913F2AC-E092-48B9-910A-1F7FA2B97E44.jpg",
-      "Photos-1-001/19306C54-B5D3-4E79-A059-62EF968E0B78.jpg",
-      "Photos-1-001/24345833-BF32-4DAD-8E8E-D258901C959A.jpg",
-      "Photos-1-001/24345833-BF32-4DAD-8E8E-D258901C959A.MP4",
-      "Photos-1-001/27E5D52B-279F-40FA-ABDC-3C35EC2E137E.jpg",
-      "Photos-1-001/3017D1C9-A09D-46CA-9925-48F2D3914710.jpg",
-      "Photos-1-001/34271E78-314A-4699-B1F3-8BF78E17BD4F.jpg",
-      "Photos-1-001/523f7be4910a432c92ccb0f95d48f08f.mov",
-      "Photos-1-001/722D1FE7-FD09-45D1-A37D-9D8E9479E498.jpg",
-      "Photos-1-001/741BCB91-9D60-48B7-824F-F45385A85514.jpg",
-      "Photos-1-001/741BCB91-9D60-48B7-824F-F45385A85514.MP4",
-      "Photos-1-001/8B86FAC9-5A6A-4FB8-AC85-A66E704BC139.jpg",
-      "Photos-1-001/CF7995DA-7D03-47A4-9CD7-1592CDC288D1.jpg",
-      "Photos-1-001/F6FE2C3F-6DE1-45B2-8947-211013C16C45.jpg",
-      "Photos-1-001/IMG_0044.MOV",
-      "Photos-1-001/IMG_0052.MOV",
-      "Photos-1-001/IMG_0074.MP4",
-      "Photos-1-001/IMG_0076.MP4",
-      "Photos-1-001/IMG_0080.MP4",
-      "Photos-1-001/IMG_0092.MP4",
-      "Photos-1-001/IMG_0097.MP4",
-      "Photos-1-001/IMG_0103.MOV",
-      "Photos-1-001/IMG_0118.MP4",
-      "Photos-1-001/IMG_0134.MP4",
-      "Photos-1-001/IMG_0161.MP4",
-      "Photos-1-001/IMG_0165.MOV",
-      "Photos-1-001/IMG_0520.MOV",
-      "Photos-1-001/IMG_0573.MOV",
-      "Photos-1-001/IMG_9879.MOV"
-    ].filter((src) => /\.(jpg|jpeg|png|mp4|mov|webm|avi)$/i.test(src));
-
-    const shuffle = (arr) => {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    };
-
-    const track = document.getElementById("mediaTrack");
-    if (track) {
-      const items = [...shuffle(mediaFiles), ...shuffle(mediaFiles)];
-      track.innerHTML = items.map((src) => {
-        const isVideo = src.toLowerCase().endsWith(".mp4") || src.toLowerCase().endsWith(".mov") || src.toLowerCase().endsWith(".webm") || src.toLowerCase().endsWith(".avi");
-        return `
-          <div class="media-card">
-            ${isVideo ? `<video src="${src}" autoplay muted loop playsinline preload="auto"></video>` : `<img src="${src}" alt="EK Engineering media" />`}
-          </div>
-        `;
-      }).join("");
-    }
-
-    const fixedWingGallery = document.getElementById("fixedWingGallery");
-    if (fixedWingGallery) {
-      const photoSources = fixedWingMediaFiles.filter(src => !/\.(mp4|mov|webm|avi)$/i.test(src));
-      const videoSources = fixedWingMediaFiles.filter(src => /\.(mp4|mov|webm|avi)$/i.test(src));
-
-      const buildColumn = (items, type) => {
-        const combined = [...items, ...items];
-        return combined.map((src, index) => {
-          const extraClass = (index % 3 === 0) ? ' tall' : '';
-          const isVideo = type === 'video';
-          return `
-            <div class="cascade-item${extraClass}">
-              ${isVideo ? `<video src="${src}" autoplay muted loop playsinline preload="auto"></video>` : `<img src="${src}" alt="Fixed-wing design ${type}" />`}
-            </div>
-          `;
-        }).join("");
-      };
-
-      fixedWingGallery.innerHTML = `
-        <div class="cascade-column">
-          <div class="cascade-track">${buildColumn(photoSources, 'photo')}</div>
-        </div>
-        <div class="cascade-column">
-          <div class="cascade-track">${buildColumn(videoSources, 'video')}</div>
-        </div>
-      `;
-    }
-
-    function openMail(e){
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const msg = document.getElementById("msg").value.trim();
-      const to = "sagar.p.tailor@gmail.com";
-      const subject = encodeURIComponent("Portfolio contact — " + name);
-      const body = encodeURIComponent(
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n\n" +
-        msg
-      );
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-      return false;
-    }
-  </script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>
