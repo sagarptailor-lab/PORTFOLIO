@@ -102,7 +102,7 @@
 
   // The "Projects" photo panel: each photo opens the project it belongs to
   const showcaseMedia = [
-    { ...vid(RC + "video-19", "Fixed-wing RC aircraft · flight test", 1.773), project: "p-rc" },
+    { ...vid(RC + "video-18", "Fixed-wing RC aircraft · ground test", 1.773), project: "p-rc" },
     { ...img(EK + "03", "Emirates Engineering · A380 cabin", 0.75), project: "p-ek" },
     { ...img(WT + "07", "Wind tunnel · honeycomb installed", 0.833), project: "p-tunnel" },
     { ...img("media/dans/dans-02", "DANS hackathon · 2nd place", 0.913), project: "p-dans" },
