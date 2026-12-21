@@ -78,6 +78,11 @@
       img(WT + "06", "Looking down the empty tunnel", 0.768),
       img(WT + "07", "Honeycomb installed in the tunnel", 0.833),
     ],
+    "dans": [
+      img("media/dans/dans-02", "With the runner-up medal", 0.913),
+      img("media/dans/dans-03", "Medal, badge and certificate", 0.81),
+      img("media/dans/dans-01", "Team Orbit on stage", 1.883),
+    ],
     "ek-floor": ekMedia.filter((m) => m.caption !== "Training logbook"),
     "ek-log": ekMedia.filter((m) => m.caption === "Training logbook"),
   };
@@ -87,7 +92,7 @@
     { ...vid(RC + "video-19", "Fixed-wing RC aircraft · flight test", 1.773), project: "p-rc" },
     { ...img(EK + "03", "Emirates Engineering · A380 cabin", 0.75), project: "p-ek" },
     { ...img(WT + "07", "Wind tunnel · honeycomb installed", 0.833), project: "p-tunnel" },
-    { ...vid(RC + "video-15", "Fixed-wing RC aircraft · twin-motor test", 1.773), project: "p-rc" },
+    { ...img("media/dans/dans-02", "DANS hackathon · 2nd place", 0.913), project: "p-dans" },
     { ...img(EK + "02", "Emirates Engineering · B777 on the apron", 1.778), project: "p-ek" },
   ];
 

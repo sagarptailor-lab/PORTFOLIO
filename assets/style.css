@@ -400,3 +400,12 @@ dialog::backdrop{background:rgba(10,12,8,.7);backdrop-filter:blur(6px)}
 @media (max-width:860px){.resume-grid{grid-template-columns:1fr}.resume-sheet{transform:none;max-width:520px;margin-inline:auto}}
 .lb-stage img[src*="resume-preview"]{background:#fff;max-height:none;max-width:min(900px,100%);align-self:start}
 .lightbox .lb-stage{overflow:auto}
+
+/* odd number of projects: the last card spans the full row */
+@media (min-width:761px){
+  .work-grid > .project:last-child:nth-child(odd){grid-column:1/-1}
+  .work-grid > .project:last-child:nth-child(odd) .project-cover{aspect-ratio:3/1}
+  .work-grid > .project:last-child:nth-child(odd) .cover-svg svg{width:auto;height:92%}
+}
+.dlg-gallery[data-gallery="dans"]{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:18px}
+.dlg-gallery[data-gallery="dans"] .tile{aspect-ratio:4/5}
