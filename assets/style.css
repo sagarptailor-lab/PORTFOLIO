@@ -76,11 +76,13 @@ button{font:inherit;color:inherit}
 .hero-stage{position:relative;text-align:center;height:clamp(640px,82vh,800px);padding-top:28px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
 .badge-mark{color:var(--lime-deep)}
-.hero-title{position:relative;z-index:3;margin-top:18px;pointer-events:none}
+.hero-title{position:relative;z-index:1;margin-top:18px;pointer-events:none}
 .hero-hi{display:block;font:500 clamp(48px,7vw,96px)/1 var(--sans);letter-spacing:-.045em}
-.hero-role{display:block;font:italic 400 clamp(58px,9.4vw,132px)/.95 var(--serif);letter-spacing:-.02em;margin-top:4px;
-  text-shadow:0 2px 30px rgba(198,241,109,.6)}
-.hero-photo{position:absolute;z-index:2;left:50%;bottom:0;margin:0;width:min(520px,44vw);transform:translateX(-50%)}
+/* "Aerospace Engineer" sits behind the photo; the gap between the words leaves the face clear */
+.hero-role{display:block;font:italic 400 clamp(54px,8.2vw,118px)/.95 var(--serif);letter-spacing:-.02em;margin-top:6px;white-space:nowrap}
+.hero-role span{display:inline-block}
+.hero-role span:first-child{margin-right:clamp(110px,12.5vw,180px)}
+.hero-photo{position:absolute;z-index:2;pointer-events:auto;left:50%;bottom:0;margin:0;width:min(520px,44vw);transform:translateX(-50%)}
 .hero-photo img{width:100%;height:auto;filter:grayscale(1) contrast(1.05);transition:filter .6s var(--ease),transform .6s var(--ease);transform-origin:bottom center;
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
 .hero-photo:hover img{filter:none;transform:scale(1.02)}
@@ -98,7 +100,10 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){
   .hero-stage{height:auto;padding-bottom:28px;display:flex;flex-direction:column;align-items:center}
   .hero-title{order:1}.badge{order:0}
-  .hero-photo{order:2;position:relative;left:auto;transform:none;width:min(400px,82vw);margin-top:-30px}
+  .hero-role{white-space:normal}
+  .hero-role span{display:block}
+  .hero-role span:first-child{margin-right:0}
+  .hero-photo{order:2;position:relative;left:auto;transform:none;width:min(400px,82vw);margin-top:2px}
   .hero-stage > .status,.hero-stage > .hero-blurb,.hero-stage > .hero-proof,.hero-stage > .hero-cta{position:static}
   .status{order:3;margin-top:-30px}
   .hero-blurb{order:4;text-align:center;margin-top:18px;max-width:34ch}
@@ -363,3 +368,16 @@ dialog::backdrop{background:rgba(10,12,8,.7);backdrop-filter:blur(6px)}
   .project-overlay .stats li{padding:6px 10px}
   .project-overlay .stats b{font-size:20px}
 }
+
+/* project pages: photo features and diagrams */
+.dlg-feature img{width:100%;max-height:62vh;object-fit:cover;object-position:center 30%}
+.dlg-lead{font-size:18px;line-height:1.55;color:#2c3127;margin-top:22px}
+.dlg-gallery[data-gallery^="wt"]{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.dlg-gallery[data-gallery^="wt"] .tile{aspect-ratio:4/3}
+.dlg-gallery[data-gallery^="wt"]{margin-bottom:6px}
+.tile.fit{background:#fff;border:1px solid var(--line)}
+.tile.fit img{object-fit:contain;padding:6px}
+.dlg-gallery[data-gallery="wt-design"] .tile.fit{grid-column:span 2;aspect-ratio:2/1}
+@media (max-width:560px){.dlg-gallery[data-gallery="wt-design"] .tile.fit{grid-column:auto;aspect-ratio:2/1}}
+.stats.results{margin-bottom:14px}
+.dlg-content ul + .dlg-gallery{margin-top:18px}

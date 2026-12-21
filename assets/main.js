@@ -13,6 +13,7 @@
 
   const EK = "media/ek/ek-";
   const RC = "media/rc/rc-";
+  const WT = "media/wt/wt-";
 
   const ekMedia = [
     img(EK + "02", "Emirates B777 on the apron at dusk", 1.778),
@@ -63,6 +64,20 @@
       vid(RC + "video-18", "Ground test before flight", 1.773),
       vid(RC + "video-19", "Flight test day", 1.773),
     ],
+    "wt-design": [
+      { ...img(WT + "04", "Honeycomb drawing: 304 mm square, 5 mm cells, 0.5 mm walls", 2.051), fit: true },
+      img(WT + "09", "One printed tile, with a coin for scale", 1.333),
+    ],
+    "wt-build": [
+      img(WT + "02", "Printing a tile on the FDM printer", 0.75),
+      img(WT + "03", "The four printed tiles", 0.965),
+      img(WT + "05", "Tiles fitted into removable frames", 0.694),
+    ],
+    "wt-test": [
+      img(WT + "08", "AF1300 test section", 1.333),
+      img(WT + "06", "Looking down the empty tunnel", 0.768),
+      img(WT + "07", "Honeycomb installed in the tunnel", 0.833),
+    ],
     "ek-floor": ekMedia.filter((m) => m.caption !== "Training logbook"),
     "ek-log": ekMedia.filter((m) => m.caption === "Training logbook"),
   };
@@ -71,7 +86,7 @@
   const showcaseMedia = [
     { ...vid(RC + "video-19", "Fixed-wing RC aircraft · flight test", 1.773), project: "p-rc" },
     { ...img(EK + "03", "Emirates Engineering · A380 cabin", 0.75), project: "p-ek" },
-    { ...img(RC + "photo-05", "Fixed-wing RC aircraft · landing-gear CAD", 1.778), project: "p-rc" },
+    { ...img(WT + "07", "Wind tunnel · honeycomb installed", 0.833), project: "p-tunnel" },
     { ...vid(RC + "video-15", "Fixed-wing RC aircraft · twin-motor test", 1.773), project: "p-rc" },
     { ...img(EK + "02", "Emirates Engineering · B777 on the apron", 1.778), project: "p-ek" },
   ];
@@ -80,7 +95,7 @@
   function makeTile(item, list, index, { hidden = false, caption = true } = {}) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "tile";
+    btn.className = item.fit ? "tile fit" : "tile";
     btn.style.setProperty("--ar", item.ar);
     btn.setAttribute("aria-label", item.project ? `Open project: ${item.caption}` : `View: ${item.caption}`);
     if (hidden) { btn.tabIndex = -1; btn.setAttribute("aria-hidden", "true"); }
