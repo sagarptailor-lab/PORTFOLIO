@@ -248,7 +248,7 @@
   });
 
   document.querySelectorAll("[data-lightbox]").forEach((b) =>
-    b.addEventListener("click", () => openLightbox([{ type: "img", src: b.dataset.lightbox, caption: "CSWA certificate" }], 0)));
+    b.addEventListener("click", () => openLightbox([{ type: "img", src: b.dataset.lightbox, caption: b.dataset.caption || "CSWA certificate" }], 0)));
 
   /* ---------------- honeycomb drawing ---------------- */
   document.querySelectorAll(".honeycomb").forEach((g) => {
@@ -288,7 +288,7 @@
       if (en.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["about", "projects", "experience", "education", "contact"].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  ["about", "projects", "experience", "education", "resume", "contact"].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
   /* ---------------- fade-in on scroll ---------------- */
   if (!reduceMotion) {
