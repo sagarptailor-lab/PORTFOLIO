@@ -65,16 +65,16 @@
       vid(RC + "video-19", "Flight test day", 1.773),
     ],
     "wt-design": [
-      { ...img(WT + "04", "Honeycomb drawing: 304 mm square, 5 mm cells, 0.5 mm walls", 2.051), fit: true },
-      img(WT + "09", "One printed tile, with a coin for scale", 1.333),
+      { ...img(WT + "04", "Engineering drawing: 304 mm square, 5 mm cells, 0.5 mm walls", 2.051), fit: true },
+      img(WT + "09", "One printed quadrant, with a coin for scale", 1.333),
     ],
     "wt-build": [
-      img(WT + "02", "Printing a tile on the FDM printer", 0.75),
-      img(WT + "03", "The four printed tiles", 0.965),
-      img(WT + "05", "Tiles fitted into removable frames", 0.694),
+      img(WT + "02", "Printing a quadrant on the Sindoh 3DWOX", 0.75),
+      img(WT + "03", "The four quadrants assembled", 0.965),
+      img(WT + "05", "Quadrants fitted into their frames", 0.694),
     ],
     "wt-test": [
-      img(WT + "08", "AF1300 test section", 1.333),
+      img(WT + "08", "AF1100 test section", 1.333),
       img(WT + "06", "Looking down the empty tunnel", 0.768),
       img(WT + "07", "Honeycomb installed in the tunnel", 0.833),
     ],

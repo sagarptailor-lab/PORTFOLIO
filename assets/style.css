@@ -409,3 +409,13 @@ dialog::backdrop{background:rgba(10,12,8,.7);backdrop-filter:blur(6px)}
 }
 .dlg-gallery[data-gallery="dans"]{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:18px}
 .dlg-gallery[data-gallery="dans"] .tile{aspect-ratio:4/5}
+
+/* hero buttons, YouTube links, dates */
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn-yt{box-shadow:0 8px 30px rgba(60,90,0,.12)}
+.yt-play{width:24px;height:24px;border-radius:50%;background:#e11d1d;color:#fff;display:grid;place-items:center;font-size:9px;padding-left:2px}
+.yt-chip{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:transform .25s var(--ease)}
+.yt-chip:hover{transform:translateY(-2px)}
+.proj-date{font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}
+.lang-title{margin-top:24px!important}
+@media (max-width:900px){.hero-cta{justify-content:center}}
